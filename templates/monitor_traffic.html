@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitor Network Traffic</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1>Monitor Network Traffic</h1>
+
+        <form method="POST">
+            <div class="form-group">
+                <label for="interface">Select Network Interface:</label>
+                <select class="form-control" id="interface" name="interface" required>
+                    <option value="Wi-Fi">Wi-Fi</option>
+                    <option value="Ethernet">Ethernet</option>
+                    <!-- Add other interfaces as needed -->
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="timeout">Capture Duration (in seconds):</label>
+                <input type="number" class="form-control" id="timeout" name="timeout" min="1" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Start Monitoring</button>
+        </form>
+
+        <!-- Section for reporting suspicious activity -->
+        <h3 class="mt-4">Report Suspicious Activity</h3>
+        <form method="POST" action="{{ url_for('traffic.report') }}">
+            <div class="form-group">
+                <label for="report">Describe the suspicious activity:</label>
+                <textarea class="form-control" id="report" name="report" rows="3" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-danger">Submit Report</button>
+        </form>
+
+        <a href="{{ url_for('user_routes.dashboard') }}" class="btn btn-secondary mt-3">Back to Dashboard</a>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

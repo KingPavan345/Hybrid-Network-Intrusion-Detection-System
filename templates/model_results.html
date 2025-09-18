@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Results</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1>Model Results</h1>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <p>Dataframe after handling NaNs has {{ results.rows_after_nan }} rows.</p>
+        <p>Predictions saved to: {{ results.csv_path }}</p>
+
+        <h2>Sample Data (First 10 rows)</h2>
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        {% for column in results.columns %}
+                            <th>{{ column }}</th>
+                        {% endfor %}
+                        <th>Prediction</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in results.data %}
+                        <tr>
+                            {% for column in results.columns %}
+                                <td>{{ row[column] }}</td>
+                            {% endfor %}
+                            <td>{{ results.predictions[loop.index0] }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <a href="{{ url_for('user_routes.dashboard') }}" class="btn btn-primary mt-3">Back to Dashboard</a>
+    </div>
+
+    <script>
+        // Display an alert when the page loads
+        window.onload = function() {
+            alert("Model detection successfully finished!");
+        }
+    </script>
+</body>
+</html>

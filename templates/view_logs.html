@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CICFlowMeter Logs</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1>Application Logs</h1>
+        <pre class="bg-light p-3 mt-3">{{ logs }}</pre>
+        <a href="{{ url_for('user_routes.dashboard') }}" class="btn btn-primary mt-3">Back to Dashboard</a>
+    </div>
+</body>
+</html>

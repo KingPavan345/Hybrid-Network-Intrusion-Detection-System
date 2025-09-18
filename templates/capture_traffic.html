@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capture Network Traffic</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1>Capture Network Traffic</h1>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="alert alert-info">
+                    {{ messages[0] }}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" id="captureForm">
+            <div class="form-group">
+                <label for="interface">Select Network Interface:</label>
+                <select class="form-control" id="interface" name="interface" required>
+                    <option value="Wi-Fi">Wi-Fi</option>
+                    <option value="Ethernet">Ethernet</option>
+                    <!-- Add other interfaces as needed -->
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="timeout">Capture Duration (in seconds):</label>
+                <input type="number" class="form-control" id="timeout" name="timeout" min="1" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="startCapture">Start Capture</button>
+        </form>
+
+        <div id="countdownTimer" class="mt-3" style="display: none;">
+            <h3>Capture in progress</h3>
+            <p>Time remaining: <span id="timeRemaining"></span> seconds</p>
+            <div class="progress">
+                <div class="progress-bar" role="progressbar" style="width: 0%;" id="progressBar"></div>
+            </div>
+        </div>
+
+        <a href="{{ url_for('user_routes.dashboard') }}" class="btn btn-secondary mt-3">Back to Dashboard</a>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    <script>
+        document.getElementById('captureForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var duration = document.getElementById('timeout').value;
+            startCountdown(duration);
+            this.submit();
+        });
+
+        function startCountdown(duration) {
+            var timer = duration;
+            var countdownElement = document.getElementById('timeRemaining');
+            var progressBar = document.getElementById('progressBar');
+            document.getElementById('countdownTimer').style.display = 'block';
+            document.getElementById('startCapture').disabled = true;
+
+            var countdown = setInterval(function() {
+                countdownElement.textContent = timer;
+                var progress = ((duration - timer) / duration) * 100;
+                progressBar.style.width = progress + '%';
+
+                if (--timer < 0) {
+                    clearInterval(countdown);
+                    document.getElementById('countdownTimer').style.display = 'none';
+                    document.getElementById('startCapture').disabled = false;
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
