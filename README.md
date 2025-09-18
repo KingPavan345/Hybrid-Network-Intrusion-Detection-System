@@ -72,6 +72,10 @@ The system implementation utilizes a comprehensive technology stack designed for
 - **CICFlowMeter**: Network flow analysis tool for comprehensive feature extraction from packet captures
 - **Joblib**: Efficient serialization library for model persistence and deployment
 
+## Quick Start
+
+**New to this project?** See [SETUP.md](SETUP.md) for a quick setup guide!
+
 ## Installation and Configuration
 
 ### System Requirements
@@ -86,7 +90,7 @@ The system implementation utilizes a comprehensive technology stack designed for
 
 1. **Repository Acquisition**
    ```bash
-   git clone https://github.com/yourusername/HNIDS-Flask.git
+   git clone https://github.com/KingPavan345/Hybrid-Network-Intrusion-Detection-System.git
    cd HNIDS-Flask
    ```
 
@@ -94,6 +98,16 @@ The system implementation utilizes a comprehensive technology stack designed for
    ```bash
    pip install -r requirements.txt
    ```
+
+   **Quick Setup (Recommended)**
+   For an automated setup process, run:
+   ```bash
+   python setup.py
+   ```
+   This script will guide you through creating the configuration file and testing your setup.
+
+   **Manual Setup (Alternative)**
+   If you prefer to configure manually, continue with the steps below.
 
 3. **Database Configuration**
    ```sql
@@ -120,15 +134,33 @@ The system implementation utilizes a comprehensive technology stack designed for
    ```
 
 4. **System Configuration**
-   Modify the configuration parameters in `config.py`:
+   
+   **Create Configuration File:**
+   ```bash
+   # Copy the configuration template
+   copy config.sample.py config.py
+   # On Linux/Mac: cp config.sample.py config.py
+   ```
+   
+   **Configure Database Settings:**
+   Edit the newly created `config.py` file and update the following parameters:
    ```python
+   # Generate a secure secret key (run this command to generate one):
+   # python -c "import secrets; print(secrets.token_hex(32))"
+   SECRET_KEY = "your_generated_secret_key_here"
+   
    DB_CONFIG = {
        "host": "localhost",
-       "user": "database_username",
-       "password": "secure_password",
+       "user": "your_mysql_username",
+       "password": "your_mysql_password", 
        "database": "NetworkIDS"
    }
    ```
+   
+   **Important Security Notes:**
+   - The `config.py` file is excluded from version control for security
+   - Never commit database credentials or secret keys to the repository
+   - Use a strong, randomly generated SECRET_KEY for production deployments
 
 5. **Application Deployment**
    ```bash
